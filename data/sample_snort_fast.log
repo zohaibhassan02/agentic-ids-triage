@@ -1,0 +1,5 @@
+12/01-14:00:02.118000  [**] [1:469:3] ICMP PING NMAP [**] [Classification: Attempted Information Leak] [Priority: 2] {ICMP} 203.0.113.45 -> 10.10.1.20
+12/01-14:31:05.400000  [**] [1:2006546:8] ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 1] {TCP} 192.0.2.10:51234 -> 10.10.1.30:22
+12/01-14:31:41.900000  [**] [1:2006546:8] ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 1] {TCP} 192.0.2.10:51302 -> 10.10.1.30:22
+12/01-14:32:20.250000  [**] [1:2006546:8] ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 1] {TCP} 192.0.2.10:51377 -> 10.10.1.30:22
+12/01-14:40:12.000000  [**] [1:2013028:4] ET POLICY curl User-Agent Outbound [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 10.10.3.8:50110 -> 1.1.1.1:443

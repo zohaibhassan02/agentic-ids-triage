@@ -1,0 +1,13 @@
+{
+  "_note": "Synthetic inventory for the demo. Hostnames and owners are fictional.",
+  "assets": [
+    {"ip": "10.10.1.20", "hostname": "web-prod-01", "role": "public e-commerce web server (DMZ)", "criticality": "critical", "owner": "E-commerce Platform team", "internet_facing": true},
+    {"ip": "10.10.1.30", "hostname": "bastion-01", "role": "SSH bastion host", "criticality": "high", "owner": "Infrastructure team", "internet_facing": true},
+    {"ip": "10.10.1.40", "hostname": "db-prod-01", "role": "PostgreSQL database", "criticality": "critical", "owner": "Data Platform team", "internet_facing": false},
+    {"ip": "10.10.2.15", "hostname": "dev-ws-15", "role": "developer workstation", "criticality": "low", "owner": "Engineering", "internet_facing": false},
+    {"ip": "10.10.3.8", "hostname": "build-agent-08", "role": "CI build agent", "criticality": "medium", "owner": "DevOps team", "internet_facing": false},
+    {"ip": "10.10.5.37", "hostname": "fin-ws-37", "role": "finance department workstation", "criticality": "high", "owner": "Finance (A. Analyst)", "internet_facing": false},
+    {"ip": "10.10.9.5", "hostname": "vulnscan-01", "role": "Nessus vulnerability scanner", "criticality": "medium", "owner": "Security Operations", "internet_facing": false, "authorized_scanner": true}
+  ],
+  "never_block": ["8.8.8.8", "1.1.1.1"]
+}

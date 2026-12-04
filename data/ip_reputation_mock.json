@@ -1,0 +1,9 @@
+{
+  "_note": "Offline mock intel. Attacker IPs are from the reserved documentation ranges (RFC 5737) so no real host is labelled malicious.",
+  "203.0.113.45": {"abuse_score": 88, "categories": ["port scan", "hacking"], "total_reports": 412, "country": "ZZ"},
+  "203.0.113.77": {"abuse_score": 97, "categories": ["exploit attempt", "web app attack"], "total_reports": 1290, "country": "ZZ"},
+  "198.51.100.23": {"abuse_score": 92, "categories": ["C2 server", "malware distribution"], "total_reports": 305, "country": "ZZ"},
+  "192.0.2.10": {"abuse_score": 81, "categories": ["SSH brute force"], "total_reports": 2210, "country": "ZZ"},
+  "8.8.8.8": {"abuse_score": 0, "categories": [], "note": "Google Public DNS", "country": "US"},
+  "1.1.1.1": {"abuse_score": 0, "categories": [], "note": "Cloudflare DNS", "country": "AU"}
+}
