@@ -108,26 +108,43 @@ Tickets written to out\tickets; approval queue at out\approval_queue.json
 No containment was executed. Approve with: python -m triage approve <APR-id> --analyst <name>
 ```
 
-An excerpt of one ticket (`out/tickets/TRI-G005.md`):
+One ticket as written (`out/tickets/TRI-G005.md`; long tool outputs and the PAN-OS rule shortened with `...`):
 
 ```markdown
 # TRI-G005: ET MALWARE Cobalt Strike Beacon Observed
-| Verdict | **true_positive** |  Severity | **critical** |  Recommended action | **contain** |
+
+| Field | Value |
+|---|---|
+| Verdict | **true_positive** |
+| Severity | **critical** |
+| Recommended action | **contain** |
 | MITRE ATT&CK | T1071.001 Application Layer Protocol: Web Protocols |
+| Alerts | 5 (eve-012, eve-013, eve-014, eve-015, eve-016) |
+| Source -> destination | 10.10.5.37 -> 198.51.100.23 ports [443] |
+| Window | 2026-12-01T14:10:00+00:00 to 2026-12-01T14:14:00+00:00 |
+| Decided by | rules |
 
 ## Reasoning
-5 alert(s) of 'ET MALWARE Cobalt Strike Beacon Observed'. External IP 198.51.100.23 abuse score 92
-(C2 server, malware distribution). Internal assets: fin-ws-37 (high). ... proposing a perimeter block of
-198.51.100.23. An internal host is beaconing out, so it is likely compromised: the host itself needs an
-analyst for isolation and forensics.
+
+5 alert(s) of 'ET MALWARE Cobalt Strike Beacon Observed'. External IP 198.51.100.23 abuse score 92 (C2 server, malware distribution). Internal assets: fin-ws-37 (high). 0 related alert(s) within 60 min. Known-malicious IP plus c2 behaviour involving a high-criticality asset; proposing a perimeter block of 198.51.100.23. An internal host is beaconing out, so it is likely compromised: the host itself needs an analyst for isolation and forensics.
 
 ## Approval gate
+
 - Block of 198.51.100.23 queued as APR-002; NOT executed, waiting for human approval.
 
+Proposed firewall rules (not applied):
+
+    iptables -I FORWARD -s 198.51.100.23 -j DROP && iptables -I FORWARD -d 198.51.100.23 -j DROP
+    set address blk-198-51-100-23 ip-netmask 198.51.100.23/32; ...
+
 ## Evidence gathered
-1. lookup_ip_reputation({"ip": "198.51.100.23"}) -> {"abuse_score": 92, ...}
-2. get_asset_context({"ip": "10.10.5.37"}) -> {"hostname": "fin-ws-37", "criticality": "high", ...}
-3. get_related_alerts({"ip": "198.51.100.23", ...}) -> {"count": 0, ...}
+
+1. `lookup_ip_reputation({"ip": "198.51.100.23"})`
+   -> `{"ip": "198.51.100.23", "source": "offline-mock", "abuse_score": 92, ...}`
+2. `get_asset_context({"ip": "10.10.5.37"})`
+   -> `{"ip": "10.10.5.37", "found": true, "hostname": "fin-ws-37", "criticality": "high", ...}`
+3. `get_related_alerts({"ip": "198.51.100.23", "signature_id": 0, "window_minutes": 60})`
+   -> `{"count": 0, "alerts": []}`
 ```
 
 The "minutes saved" figure is an illustrative estimate from the constants at the top of `triage/pipeline.py`,
