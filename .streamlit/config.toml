@@ -1,0 +1,5 @@
+[server]
+maxUploadSize = 2  # MB; the demo only needs small alert files
+
+[browser]
+gatherUsageStats = false

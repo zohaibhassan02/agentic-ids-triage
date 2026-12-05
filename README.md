@@ -76,6 +76,17 @@ python -m triage approve APR-001 --analyst jdoe
 python -m pytest -q
 ```
 
+### Web demo (offline mode)
+
+`demo/streamlit_app.py` is a small web page over the same pipeline: run the bundled alerts (or upload a small
+eve.json / fast-alert file), read each ticket, and approve a containment proposal by name. It always runs in
+offline mode (rule-based agent, mock intel), so it needs no API key and makes no network calls.
+
+```bash
+pip install -r demo/requirements.txt
+streamlit run demo/streamlit_app.py
+```
+
 If no key is set, the run falls back to the rule-based agent automatically. If the key is set but the API is
 unreachable or rejects it, the remaining groups fall back to rules and each ticket records why
 (`fallback_reason`). If Claude declines a request or ends without a decision, that one group falls back too.

@@ -1,0 +1,2 @@
+# Web demo only (offline mode). The CLI's own dependencies are in ../requirements.txt.
+streamlit>=1.50
