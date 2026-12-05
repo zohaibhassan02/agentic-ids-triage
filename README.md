@@ -9,6 +9,8 @@ It reads Suricata `eve.json` and Snort fast-alert files, groups repeated alerts,
 2. **decides**: verdict, severity, MITRE ATT&CK technique and one action: close, escalate or contain;
 3. **documents**: a Markdown + JSON ticket with the evidence it gathered and its reasoning.
 
+**Live demo (offline mode, no API key):** https://agentic-ids-triage.streamlit.app/
+
 "Contain" never touches a firewall. It puts a proposed block rule (iptables and PAN-OS style) in an approval
 queue that a named analyst has to approve.
 
